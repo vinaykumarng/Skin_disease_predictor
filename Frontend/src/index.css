@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: #0d1117;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(20, 184, 166, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
+  background-attachment: fixed;
+  font-family: 'DM Sans', sans-serif;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* ─── Custom scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+/* ─── Progress bar animation ───────────────────────── */
+.progress-bar {
+  animation: progressBar 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  width: var(--progress-width);
+}
+
+@keyframes progressBar {
+  from { width: 0%; }
+  to   { width: var(--progress-width); }
+}
+
+/* ─── Scan animation overlay ───────────────────────── */
+.scan-overlay {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #14b8a6, transparent);
+  animation: scanline 2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scanline {
+  0%   { top: 0%; }
+  100% { top: 100%; }
+}
+
+/* ─── Shimmer skeleton ─────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+/* ─── Fade-up animation ────────────────────────────── */
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up-1 { animation-delay: 0.05s; }
+.fade-up-2 { animation-delay: 0.15s; }
+.fade-up-3 { animation-delay: 0.25s; }
+
+/* ─── Drag-over glow ───────────────────────────────── */
+.drag-active {
+  border-color: #14b8a6 !important;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.12),
+              inset 0 0 32px rgba(20, 184, 166, 0.04);
+}
+
+/* ─── Card glass ───────────────────────────────────── */
+.glass-card {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* ─── Teal button glow on hover ─────────────────────── */
+.btn-predict:not(:disabled):hover {
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.35);
+}
+
+/* ─── Confidence tier colors ─────────────────────────── */
+.conf-high   { color: #34d399; }
+.conf-medium { color: #fbbf24; }
+.conf-low    { color: #f87171; }
+
+.bar-high   { background: linear-gradient(90deg, #059669, #34d399); }
+.bar-medium { background: linear-gradient(90deg, #d97706, #fbbf24); }
+.bar-low    { background: linear-gradient(90deg, #dc2626, #f87171); }

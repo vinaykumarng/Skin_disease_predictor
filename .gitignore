@@ -1,0 +1,7 @@
+.venv
+# Model files
+*.keras
+
+Dataset/
+Frontend/node_modules
+.idea/
