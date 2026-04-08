@@ -236,7 +236,7 @@ export default function App() {
           For educational purposes only · Not a substitute for clinical diagnosis
         </p>
         <p className="text-xs text-slate-700 mt-1 font-mono">
-          Model: ResNet-50 · 10 skin conditions
+
         </p>
       </footer>
 
